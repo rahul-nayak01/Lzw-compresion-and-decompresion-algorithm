@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LZW Compression</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>LZW Compression & Decompression</h1>
+
+<form action="/predict" method="POST">
+    <input type="text" name="text" placeholder="Enter Text" required>
+    <button type="submit">Run</button>
+</form>
+
+{% if original %}
+
+<h2>Results</h2>
+<p><b>Original:</b> {{ original }}</p>
+<p><b>Compressed Codes:</b> {{ compressed }}</p>
+<p><b>Decompressed:</b> {{ decompressed }}</p>
+<p><b>Compression Ratio:</b> {{ compression_ratio }}</p>
+
+<h2>Compression Table</h2>
+<table border="1">
+<tr><th>S</th><th>K</th><th>Output</th><th>Code</th><th>String</th></tr>
+{% for row in enc_steps %}
+<tr>
+{% for col in row %}
+<td>{{ col }}</td>
+{% endfor %}
+</tr>
+{% endfor %}
+</table>
+
+<h2>Decompression Table</h2>
+<table border="1">
+<tr><th>S</th><th>K</th><th>Output</th><th>Code</th><th>String</th></tr>
+{% for row in dec_steps %}
+<tr>
+{% for col in row %}
+<td>{{ col }}</td>
+{% endfor %}
+</tr>
+{% endfor %}
+</table>
+
+{% endif %}
+
+</body>
+</html>
